@@ -31,7 +31,7 @@
   }
 
   /* ---------- pinned beat sections (one routine, many sections) ---------- */
-  const TRIO = ["Vogue implies bold design, cultural relevance, and confident, expressive style.", "To evoke is to stir emotion, bring forth value, and create moments that matter.", "To invoke is to activate growth, leadership, and motion in your investment journey."];
+  const TRIOS = { meaning: ["Vogue implies bold design, cultural relevance, and confident, expressive style.", "To evoke is to stir emotion, bring forth value, and create moments that matter.", "To invoke is to activate growth, leadership, and motion in your investment journey."], expect: ["", "", ""] };
   const pinned = $$("section").filter(s => $(".pin .beat", s)).map(sec => {
     const beats = $$(".beat", sec), dots = $(".dots", sec), bg = $(".bgimg", sec);
     beats.forEach(() => dots.appendChild(document.createElement("i")));
@@ -39,13 +39,15 @@
       trioBeat: beats.findIndex(b => $(".trio", b)) };
   });
   /* which beats show the photographic backdrop (set per section so copy and look stay in one place) */
-  const BG = { meaning: [1, 3], welcome: [1, 4] };
+  const BG = { meaning: [1, 3], welcome: [1, 4], different: [1, 4], expect: [3, 5] };
   const bgSet = id => BG[id] || [];
   /* the ground colour per beat travels the print's value ramp, chosen by what the beat says:
      pink = the hero word, night = quiet and serious, wine = reading, rose = energy, wine2 = authority */
   const GROUND = {
     meaning: ["pink", "wine2", "night", "wine", "rose", "wine2"],
-    welcome: ["pink", "wine", "rose", "wine2", "night", "pink"]
+    welcome: ["pink", "wine", "rose", "wine2", "night", "pink"],
+    different: ["wine2", "night", "rose", "wine", "pink", "wine2", "night"],
+    expect: ["night", "wine2", "wine", "rose", "night", "wine", "pink"]
   };
 
   /* ---------- scroll loop ---------- */
@@ -78,7 +80,7 @@
         if (lit !== p.lastTrio) {
           p.lastTrio = lit;
           p.trio.forEach((s, k) => s.classList.toggle("is-lit", k < lit));
-          p.trioLine.textContent = lit > 0 ? TRIO[lit - 1] : "";
+          if (p.trioLine) p.trioLine.textContent = lit > 0 ? ((TRIOS[p.sec.id] || [])[lit - 1] || "") : "";
         }
       }
     });

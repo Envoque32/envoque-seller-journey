@@ -80,6 +80,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--butter);outline-off
 /* ---------- pinned beats (The meaning, Welcome) ---------- */
 #meaning{background:var(--wine2);height:640vh}
 #welcome{background:var(--wine);height:1180vh}
+#different{background:var(--wine2);height:1300vh}
+#expect{background:var(--night);height:1300vh}
 /* a ground layer crossfades per beat through the print's own value ramp (night, wine, rose, pink) */
 .gnd{position:absolute;inset:0;transition:background-color .9s var(--ease)}
 .pin[data-g=night] .gnd{background:var(--night)}
@@ -156,3 +158,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--butter);outline-off
 .mission li b,.beat .trio-line{color:var(--butter)}
 .pin[data-g=rose] .mission li b{color:#fff;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px}
 .pin[data-g=wine2] .beat .sup,.pin[data-g=wine] .beat .sup,.pin[data-g=night] .beat .sup{font-size:clamp(16px,1.25vw,20px)}
+
+/* chapter 3 and 4 headings, each divisor measured from the font: DIFFERENT 8.41em, EMPATHY. 7.93, CANDOUR. 7.82, CONFIDENCE. 9.95, "THIS IS SELLING," 13.0 widest line */
+.b-word2{font-size:min(clamp(40px,12vw,230px),calc((100vw - 2 * var(--pad)) / 8.8))}
+.b-reimag{font-size:min(clamp(30px,6.6vw,124px),calc((100vw - 2 * var(--pad)) / 10.2));max-width:12ch}
+.trio.t-ecc{flex-direction:column;gap:clamp(4px,1.6vh,16px);font-size:min(clamp(36px,9vw,170px),calc((100vw - 2 * var(--pad)) / 10.2))}
+.three.six{max-width:46ch}
+.three.six li{font-size:clamp(20px,2.6vw,46px)}
