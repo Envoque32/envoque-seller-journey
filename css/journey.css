@@ -1,0 +1,158 @@
+/* ÈNVOQUE SELLER HANDBOOK: THE JOURNEY
+   Hero colour: Residential Deep Pink #E64783 (measured from the print). Value steps from the print: wine, rose, blush, near-black.
+   Contrast was MEASURED, not eyed (see brief section 13):
+   - white on --pink is only 3.75:1, so --pink carries LARGE display, the flight line and art only
+   - small copy sits on --night, --wine2, --wine, --rose or --pinkdeep (all 6.0:1 or better with white)
+   - --butter never on --pink (2.83:1); --bubble text never on --rose (3.74:1)
+   Rules carried from the Brand Guide, Landlord and Tenant journeys:
+   - never put overflow on html (it breaks position:sticky); clip locally instead
+   - reveal state class is ".is-in", never a layout class name
+   - nothing under 11px, white or light tints only (no black text)
+   - every Panchang heading is sized min(clamp(), (100vw - 2*pad) / N), N = widest unbreakable line in em measured from the font */
+:root{
+  --night:#1A0610; --wine2:#4E052B; --wine:#6D043D; --rose:#A2295C; --pinkdeep:#B8285F; --pink:#E64783;
+  --bubble:#F5A7C9; --fairy:#EFD5E2; --blush:#FCE7EE; --butter:#F8DF7C; --charcoal:#3A3E47; --white:#fff;
+  --f-d:"Panchang",system-ui,sans-serif; --f-e:"Ivy","Cormorant Garamond",Georgia,serif; --f-b:"Proxima",system-ui,sans-serif;
+  --pad:clamp(20px,5vw,84px); --ease:cubic-bezier(.16,1,.3,1);
+  --accent:var(--butter);
+  --t-body:clamp(15px,1.12vw,18px); --t-label:clamp(11px,.82vw,13px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{background:var(--night);color:#fff;font:400 var(--t-body)/1.6 var(--f-b);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+ul,ol{list-style:none}
+section{position:relative}
+
+/* ---------- shared type ---------- */
+.eyebrow{font:600 var(--t-label)/1.35 var(--f-b);letter-spacing:.26em;text-transform:uppercase;color:var(--accent);display:block}
+.pan{font-family:var(--f-d);font-weight:700;letter-spacing:-.035em;line-height:.95;text-transform:uppercase}
+.ivy{font-family:var(--f-e);font-weight:200;letter-spacing:-.02em;line-height:1.08}
+.ivy em,em.ivy{font-style:italic;font-weight:200;text-transform:none;color:var(--bubble)}
+
+/* ---------- chrome ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);pointer-events:none;color:#fff;transition:color .4s}
+.top.is-light{color:var(--wine2)}
+.top>*{pointer-events:auto}
+.logo{font:700 12px/1 var(--f-d);letter-spacing:.16em;text-decoration:none}
+.chapnow{font:600 11px/1 var(--f-b);letter-spacing:.22em;text-transform:uppercase;display:flex;gap:14px;align-items:center}
+.chapnow b{display:inline-block;width:64px;height:1px;background:currentColor;opacity:.9;position:relative}
+.chapnow b i{position:absolute;inset:-1px 0;background:currentColor;transform-origin:left;transform:scaleX(var(--p,0))}
+.rail{position:fixed;right:clamp(10px,1.6vw,26px);top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:12px;color:#fff;transition:color .4s}
+.rail.is-light{color:var(--wine2)}
+.rail a{width:9px;height:9px;border-radius:50%;border:1px solid currentColor;display:block;transition:transform .4s var(--ease),background .3s;position:relative}
+.rail a.is-on{background:currentColor;transform:scale(1.35)}
+.rail a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font:600 11px/1 var(--f-b);letter-spacing:.18em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .25s}
+.rail a:hover span,.rail a:focus-visible span{opacity:1}
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;z-index:60;background:var(--butter);transform-origin:left;transform:scaleX(var(--sp,0))}
+a:focus-visible,button:focus-visible{outline:2px solid var(--butter);outline-offset:3px}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.reveal.is-in{opacity:1;transform:none}
+
+/* ---------- 0 INTRO: the countdown ---------- */
+#intro{height:100vh;min-height:640px;overflow:hidden;contain:paint;background:var(--night)}
+#intro .full{position:absolute;inset:0;background:url(../assets/img/pavilion.jpg) 50% 38%/cover no-repeat;transform:scale(1.04) translate3d(calc(var(--mx,0px) * -.35),calc(var(--my,0px) * -.35),0);will-change:transform}
+#intro .wash{position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,6,16,.92) 0%,rgba(78,5,43,.7) 42%,rgba(78,5,43,.12) 76%),linear-gradient(180deg,rgba(26,6,16,.3),rgba(26,6,16,0) 30%,rgba(26,6,16,.72) 100%)}
+#intro .wrap{position:absolute;inset:0 auto 0 0;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);width:min(72vw,1100px)}
+#intro .kick{margin-bottom:clamp(16px,3vh,32px)}
+/* widest line "ART OF SELLING" = 11.96em (measured from the font). Lower-case ivy line is not the limit. */
+#intro h1{font-size:min(clamp(34px,6.4vw,118px),calc((100vw - 2 * var(--pad)) / 12.2));display:flex;flex-direction:column}
+#intro h1 .l{display:block;overflow:hidden;padding-bottom:.12em}
+#intro h1 .l>span{display:block;transform:translateY(105%);transition:transform 1.5s var(--ease)}
+#intro.go h1 .l>span{transform:none}
+#intro h1 .l:nth-child(2)>span{transition-delay:.15s}
+#intro h1 .l:nth-child(3)>span{transition-delay:.3s;font-family:var(--f-e);font-weight:200;font-style:italic;text-transform:none;letter-spacing:-.04em;line-height:1.02;color:var(--bubble)}
+#intro .sub{display:flex;gap:30px;align-items:flex-end;margin-top:clamp(20px,3.4vh,40px);opacity:0;transition:opacity 1.4s .9s;max-width:60ch}
+#intro.go .sub{opacity:1}
+#intro .sub p{font-family:var(--f-e);font-weight:200;font-size:clamp(20px,1.9vw,30px);line-height:1.2}
+.cue{display:flex;align-items:center;gap:12px;font:600 var(--t-label)/1 var(--f-b);letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+.cue i{display:block;width:1px;height:46px;background:#fff;transform-origin:top;animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* the countdown clock: decoration, aria-hidden. It reads T minus and counts to LAUNCH as the intro scrolls away. */
+.cdown{position:absolute;right:var(--pad);bottom:clamp(24px,6vh,64px);z-index:2;text-align:right;opacity:0;transition:opacity 1.4s 1.2s}
+#intro.go .cdown{opacity:1}
+.cdown b{display:block;font:700 clamp(40px,7vw,120px)/1 var(--f-d);letter-spacing:-.05em;color:var(--pink);font-variant-numeric:tabular-nums}
+.cdown span{display:block;font:600 var(--t-label)/1 var(--f-b);letter-spacing:.26em;text-transform:uppercase;color:var(--butter);margin-top:10px}
+
+/* ---------- pinned beats (The meaning, Welcome) ---------- */
+#meaning{background:var(--wine2);height:640vh}
+#welcome{background:var(--wine);height:1180vh}
+/* a ground layer crossfades per beat through the print's own value ramp (night, wine, rose, pink) */
+.gnd{position:absolute;inset:0;transition:background-color .9s var(--ease)}
+.pin[data-g=night] .gnd{background:var(--night)}
+.pin[data-g=wine2] .gnd{background:var(--wine2)}
+.pin[data-g=wine] .gnd{background:var(--wine)}
+.pin[data-g=rose] .gnd{background:var(--rose)}
+.pin[data-g=pinkdeep] .gnd{background:var(--pinkdeep)}
+.pin[data-g=pink] .gnd{background:var(--pink)}
+.pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;padding:0 var(--pad)}
+.bgimg{position:absolute;inset:0;opacity:0;transition:opacity .8s}
+.stage{z-index:2}
+#meaning .bgimg{background:linear-gradient(rgba(26,6,16,.84),rgba(78,5,43,.84)),url(../assets/img/fluid.jpg) center/cover}
+#welcome .bgimg{background:linear-gradient(rgba(26,6,16,.82),rgba(109,4,61,.84)),url(../assets/img/building.jpg) center/cover}
+.stage{position:relative;width:100%}
+.beat{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);opacity:0;pointer-events:none;transition:opacity .6s var(--ease)}
+.beat.is-on{opacity:1;pointer-events:auto}
+.beat .eyebrow{margin-bottom:clamp(14px,2.4vh,28px);max-width:62ch}
+.beat .big{font-size:clamp(30px,4.8vw,92px);max-width:22ch}
+.beat .big.pan{max-width:none}
+.beat .sup{display:block;font:400 var(--t-body)/1.6 var(--f-b);letter-spacing:0;margin-top:clamp(16px,3vh,30px);max-width:54ch;color:rgba(255,255,255,.92)}
+.beat .sup.pron{font:600 var(--t-label)/1 var(--f-b);letter-spacing:.24em;text-transform:uppercase;color:var(--butter)}
+.mission,.three{display:grid;gap:clamp(12px,2.4vh,26px);max-width:34ch}
+.mission li,.three li{font-family:var(--f-e);font-weight:200;font-size:clamp(24px,3.4vw,60px);line-height:1.08;letter-spacing:-.02em}
+.mission li b{font-family:var(--f-d);font-weight:700;text-transform:uppercase;letter-spacing:-.035em;font-size:.72em;color:var(--butter)}
+.three li{border-top:1px solid rgba(255,255,255,.28);padding-top:.5em}
+.three li:first-child{border-top:0;padding-top:0}
+.beat .trio{display:flex;flex-wrap:wrap;gap:clamp(10px,2.4vw,40px);font-family:var(--f-d);font-weight:700;text-transform:uppercase;letter-spacing:-.03em;line-height:1}
+.beat .trio span{opacity:.18;transition:opacity .7s var(--ease),transform .7s var(--ease);transform:translateY(.12em)}
+.beat .trio span.is-lit{opacity:1;transform:none}
+.pin::after{content:attr(data-n);position:absolute;right:var(--pad);top:clamp(58px,9vh,92px);font:700 clamp(54px,9vw,150px)/1 var(--f-d);letter-spacing:-.06em;color:rgba(255,255,255,.14);pointer-events:none;z-index:1}
+.mfoot{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(18px,4vh,40px);display:flex;justify-content:space-between;align-items:center;gap:20px}
+.mfoot span{font:600 var(--t-label)/1 var(--f-b);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);display:block;transition:background .3s,transform .3s}
+.dots i.is-on{background:var(--butter);transform:scale(1.4)}
+
+/* heading sizes, each divisor measured from the font (em): ÈNVOQUE 7.55, THE MEANING 10.29, WELCOME TO 10.47, DIFFERENT 8.41, CONFIDENCE. 9.95 */
+.b-word{font-size:min(clamp(48px,15vw,280px),calc((100vw - 2 * var(--pad)) / 7.8))}
+.b-meaning{font-size:min(clamp(32px,7.4vw,140px),calc((100vw - 2 * var(--pad)) / 10.6))}
+.b-welcome{font-size:min(clamp(32px,7.4vw,140px),calc((100vw - 2 * var(--pad)) / 10.8))}
+.b-trio3{font-size:min(clamp(30px,6.6vw,124px),calc((100vw - 2 * var(--pad)) / 10.3))}
+.b-legacy{font-size:min(clamp(30px,5.4vw,100px),calc((100vw - 2 * var(--pad)) / 9.2));max-width:14ch}
+.trio.t-vie{font-size:min(clamp(30px,7vw,130px),calc((100vw - 2 * var(--pad)) / 6.4))}
+
+/* Deep Pink as the hero: display words in --pink on night or wine2 (5.2 and 4.05, large display only) */
+.pinkword{color:var(--pink)}
+.beat .big.pan.pinkword{color:var(--pink)}
+/* on a Deep Pink ground the words are white and LARGE only (3.75:1) */
+.pin[data-g=pink] .beat .big,.pin[data-g=pink] .beat .eyebrow{color:#fff}
+.pin[data-g=pink] .beat .big.pan{font-size:min(clamp(36px,8vw,150px),calc((100vw - 2 * var(--pad)) / 9.4))}
+.pin[data-g=pink] .mfoot span{color:#fff}
+.pin[data-g=pink] .dots i{background:rgba(255,255,255,.5)}
+.pin[data-g=pink] .dots i.is-on{background:#fff}
+
+/* ---------- contrast rules per ground (measured; see brief section 13) ---------- */
+/* small copy never sits directly on Deep Pink: it sits on a night card. Only the giant word is on the pink. */
+.pin[data-g=pink] .beat .eyebrow,.pin[data-g=pink] .beat .sup{background:var(--night);color:#fff;display:inline-block;padding:.55em .9em;border-radius:2px;max-width:60ch}
+.pin[data-g=pink] .beat .sup.pron{color:var(--butter)}
+.pin[data-g=pink] .beat .eyebrow{color:var(--butter)}
+.pin[data-g=pink] .beat .sup{display:block;width:fit-content;padding:.8em 1.1em;margin-top:clamp(14px,2.4vh,26px)}
+.pin[data-g=pink] .mfoot span{background:var(--night);color:#fff;padding:.5em .8em;border-radius:2px}
+.pin[data-g=pink] .dots{background:var(--night);padding:.55em .7em;border-radius:20px}
+.pin[data-g=pink] .dots i{background:rgba(255,255,255,.4)}
+.pin[data-g=pink] .dots i.is-on{background:var(--butter)}
+/* italic accent words: bubblegum only on night/wine/wine2; white on rose */
+.pin[data-g=rose] .ivy em{color:#fff}
+.pin[data-g=pink] .ivy em{color:#fff}
+.pin[data-g=pink] .beat .big{color:#fff}
+/* eyebrows and footers pick a colour that passes on each ground */
+.pin[data-g=rose] .eyebrow,.pin[data-g=rose] .mfoot span{color:#fff}
+.pin[data-g=wine2] .eyebrow,.pin[data-g=wine] .eyebrow,.pin[data-g=night] .eyebrow{color:var(--butter)}
+.pin[data-g=wine2] .mfoot span,.pin[data-g=wine] .mfoot span,.pin[data-g=night] .mfoot span{color:#fff}
+.beat .sup{color:#fff}
+.mission li b,.beat .trio-line{color:var(--butter)}
+.pin[data-g=rose] .mission li b{color:#fff;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px}
+.pin[data-g=wine2] .beat .sup,.pin[data-g=wine] .beat .sup,.pin[data-g=night] .beat .sup{font-size:clamp(16px,1.25vw,20px)}

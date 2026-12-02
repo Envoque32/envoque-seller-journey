@@ -1,0 +1,7 @@
+# The Seller Handbook: the journey
+
+The Ènvoque Seller Handbook as a full-width scrolling journey. Stage 2 of 2 (the print replica is a separate repo, envoque-seller-handbook).
+
+Concept: you are the one who launches, and the scroll is the countdown.
+
+Built in stages. Stage A: intro, The meaning, Welcome.

@@ -1,0 +1,104 @@
+/* ÈNVOQUE SELLER HANDBOOK: THE JOURNEY (scroll engine) */
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+  /* ---------- chapter rail ---------- */
+  const secs = $$("main > section[data-name]");
+  const rail = $(".rail");
+  rail.innerHTML = secs.map(s => `<a href="#${s.id}" aria-label="${s.dataset.title}"><span>${s.dataset.name}</span></a>`).join("");
+  const railA = $$("a", rail);
+
+  /* ---------- intro: reveal, pointer parallax, countdown ---------- */
+  const intro = $("#intro");
+  addEventListener("load", () => setTimeout(() => intro.classList.add("go"), 150));
+  setTimeout(() => intro.classList.add("go"), 900);
+  if (!reduce && matchMedia("(pointer:fine)").matches) {
+    let tx = 0, ty = 0, cx = 0, cy = 0;
+    intro.addEventListener("pointermove", e => {
+      const r = intro.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - .5) * -34; ty = ((e.clientY - r.top) / r.height - .5) * -24;
+    });
+    (function loop() { cx += (tx - cx) * .06; cy += (ty - cy) * .06; intro.style.setProperty("--mx", cx.toFixed(1) + "px"); intro.style.setProperty("--my", cy.toFixed(1) + "px"); requestAnimationFrame(loop); })();
+  }
+  const cd = $("#cd"), cdl = $("#cdl");
+  function countdown(p) {                       /* p = 0 at the top, 1 when the intro has scrolled away */
+    const t = Math.round(60 * (1 - clamp(p * 1.15)));
+    cd.textContent = t === 0 ? "GO" : "T-" + String(t).padStart(2, "0");
+    cdl.textContent = t === 0 ? "Launch" : "Countdown";
+  }
+
+  /* ---------- pinned beat sections (one routine, many sections) ---------- */
+  const TRIO = ["Vogue implies bold design, cultural relevance, and confident, expressive style.", "To evoke is to stir emotion, bring forth value, and create moments that matter.", "To invoke is to activate growth, leadership, and motion in your investment journey."];
+  const pinned = $$("section").filter(s => $(".pin .beat", s)).map(sec => {
+    const beats = $$(".beat", sec), dots = $(".dots", sec), bg = $(".bgimg", sec);
+    beats.forEach(() => dots.appendChild(document.createElement("i")));
+    return { sec, beats, dotEls: $$("i", dots), bg, last: -1, trio: $$(".trio span", sec), trioLine: $("#trio-line", sec), lastTrio: -1,
+      trioBeat: beats.findIndex(b => $(".trio", b)) };
+  });
+  /* which beats show the photographic backdrop (set per section so copy and look stay in one place) */
+  const BG = { meaning: [1, 3], welcome: [1, 4] };
+  const bgSet = id => BG[id] || [];
+  /* the ground colour per beat travels the print's value ramp, chosen by what the beat says:
+     pink = the hero word, night = quiet and serious, wine = reading, rose = energy, wine2 = authority */
+  const GROUND = {
+    meaning: ["pink", "wine2", "night", "wine", "rose", "wine2"],
+    welcome: ["pink", "wine", "rose", "wine2", "night", "pink"]
+  };
+
+  /* ---------- scroll loop ---------- */
+  let ticking = false;
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  function frame() {
+    ticking = false;
+    const vh = innerHeight, y = scrollY, H = document.documentElement.scrollHeight - vh;
+    document.documentElement.style.setProperty("--sp", H > 0 ? (y / H).toFixed(4) : 0);
+    countdown(clamp(y / (intro.offsetHeight * .9)));
+
+    /* only the section that is on screen may drive its beats (a section below clamps to 0 and would light beat 1 underneath) */
+    pinned.forEach(p => {
+      const r = p.sec.getBoundingClientRect();
+      const on = r.top < vh && r.bottom > 0;
+      if (!on) return;
+      const prog = clamp(-r.top / (r.height - vh));
+      const n = p.beats.length;
+      const i = Math.min(n - 1, Math.floor(prog * n));
+      if (i !== p.last) {
+        p.last = i;
+        p.beats.forEach((b, k) => b.classList.toggle("is-on", k === i));
+        p.dotEls.forEach((d, k) => d.classList.toggle("is-on", k === i));
+        p.bg.style.opacity = bgSet(p.sec.id).includes(i) ? 1 : 0;
+        const g = (GROUND[p.sec.id] || [])[i]; if (g) $(".pin", p.sec).dataset.g = g;
+      }
+      if (p.trio.length && i === p.trioBeat) {
+        const local = clamp((prog * n - i));
+        const lit = Math.min(3, Math.floor(local * 3.6));
+        if (lit !== p.lastTrio) {
+          p.lastTrio = lit;
+          p.trio.forEach((s, k) => s.classList.toggle("is-lit", k < lit));
+          p.trioLine.textContent = lit > 0 ? TRIO[lit - 1] : "";
+        }
+      }
+    });
+
+    /* current chapter in the header and the rail */
+    let cur = 0;
+    secs.forEach((s, k) => { const r = s.getBoundingClientRect(); if (r.top <= vh * .5) cur = k; });
+    railA.forEach((a, k) => a.classList.toggle("is-on", k === cur));
+    $("#chapname").textContent = secs[cur].dataset.name;
+    const cr = secs[cur].getBoundingClientRect();
+    $(".chapnow b i").style.setProperty("--p", clamp(-cr.top / Math.max(1, cr.height - vh)).toFixed(3));
+    /* light surfaces flip the header and rail to a dark ink via data-light */
+    const light = secs[cur].hasAttribute("data-light");
+    $(".top").classList.toggle("is-light", light); rail.classList.toggle("is-light", light);
+  }
+  addEventListener("scroll", req, { passive: true });
+  addEventListener("resize", req);
+  req();
+
+  /* ---------- reveals ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: .15 });
+  $$(".reveal").forEach(el => io.observe(el));
+})();
