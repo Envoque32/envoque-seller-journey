@@ -342,3 +342,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--butter);outline-off
   #methods .stage{padding-top:44px}
   .meths .mbody{max-height:calc(100vh - 380px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:4px}
 }
+
+/* very long sentences (over about 190 characters) step down and widen so they stay short enough to clear the header on shorter windows */
+:where(.beat .big.long){font-size:clamp(26px,3.7vw,70px);max-width:30ch}
