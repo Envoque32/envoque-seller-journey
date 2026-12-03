@@ -59,7 +59,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--butter);outline-off
 #intro .wrap{position:absolute;inset:0 auto 0 0;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);width:min(72vw,1100px)}
 #intro .kick{margin-bottom:clamp(16px,3vh,32px)}
 /* widest line "ART OF SELLING" = 11.96em (measured from the font). Lower-case ivy line is not the limit. */
-#intro h1{font-size:min(clamp(34px,6.4vw,118px),calc((100vw - 2 * var(--pad)) / 12.2));display:flex;flex-direction:column}
+#intro h1{font-size:min(clamp(20px,6.4vw,118px),calc((100vw - 2 * var(--pad)) / 12.2));display:flex;flex-direction:column}
 #intro h1 .l{display:block;overflow:hidden;padding-bottom:.12em}
 #intro h1 .l>span{display:block;transform:translateY(105%);transition:transform 1.5s var(--ease)}
 #intro.go h1 .l>span{transform:none}
@@ -99,7 +99,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--butter);outline-off
 .beat{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);opacity:0;pointer-events:none;transition:opacity .6s var(--ease)}
 .beat.is-on{opacity:1;pointer-events:auto}
 .beat .eyebrow{margin-bottom:clamp(14px,2.4vh,28px);max-width:62ch}
-.beat .big{font-size:clamp(30px,4.8vw,92px);max-width:22ch}
+/* default only (zero specificity) so every measured .b- heading class wins; with the old (0,2,0) selector it beat them all */
+:where(.beat .big){font-size:clamp(30px,4.8vw,92px);max-width:22ch}
 .beat .big.pan{max-width:none}
 .beat .sup{display:block;font:400 var(--t-body)/1.6 var(--f-b);letter-spacing:0;margin-top:clamp(16px,3vh,30px);max-width:54ch;color:rgba(255,255,255,.92)}
 .beat .sup.pron{font:600 var(--t-label)/1 var(--f-b);letter-spacing:.24em;text-transform:uppercase;color:var(--butter)}
@@ -119,19 +120,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--butter);outline-off
 .dots i.is-on{background:var(--butter);transform:scale(1.4)}
 
 /* heading sizes, each divisor measured from the font (em): ÈNVOQUE 7.55, THE MEANING 10.29, WELCOME TO 10.47, DIFFERENT 8.41, CONFIDENCE. 9.95 */
-.b-word{font-size:min(clamp(48px,15vw,280px),calc((100vw - 2 * var(--pad)) / 7.8))}
-.b-meaning{font-size:min(clamp(32px,7.4vw,140px),calc((100vw - 2 * var(--pad)) / 10.6))}
-.b-welcome{font-size:min(clamp(32px,7.4vw,140px),calc((100vw - 2 * var(--pad)) / 10.8))}
-.b-trio3{font-size:min(clamp(30px,6.6vw,124px),calc((100vw - 2 * var(--pad)) / 10.3))}
-.b-legacy{font-size:min(clamp(30px,5.4vw,100px),calc((100vw - 2 * var(--pad)) / 9.2));max-width:14ch}
-.trio.t-vie{font-size:min(clamp(30px,7vw,130px),calc((100vw - 2 * var(--pad)) / 6.4))}
+.b-word{font-size:min(clamp(20px,15vw,280px),calc((100vw - 2 * var(--pad)) / 7.8))}
+.b-meaning{font-size:min(clamp(20px,7.4vw,140px),calc((100vw - 2 * var(--pad)) / 10.6))}
+.b-welcome{font-size:min(clamp(20px,7.4vw,140px),calc((100vw - 2 * var(--pad)) / 10.8))}
+.b-trio3{font-size:min(clamp(20px,6.6vw,124px),calc((100vw - 2 * var(--pad)) / 10.3))}
+.b-legacy{font-size:min(clamp(20px,5.4vw,100px),calc((100vw - 2 * var(--pad)) / 9.2));max-width:none}
+.trio.t-vie{font-size:min(clamp(20px,7vw,130px),calc((100vw - 2 * var(--pad)) / 6.4))}
 
 /* Deep Pink as the hero: display words in --pink on night or wine2 (5.2 and 4.05, large display only) */
 .pinkword{color:var(--pink)}
 .beat .big.pan.pinkword{color:var(--pink)}
 /* on a Deep Pink ground the words are white and LARGE only (3.75:1) */
 .pin[data-g=pink] .beat .big,.pin[data-g=pink] .beat .eyebrow{color:#fff}
-.pin[data-g=pink] .beat .big.pan{font-size:min(clamp(36px,8vw,150px),calc((100vw - 2 * var(--pad)) / 9.4))}
+/* default only (zero specificity): every .b- heading class carries its own measured divisor and must win */
+:where(.pin[data-g=pink] .beat .big.pan){font-size:min(clamp(20px,8vw,150px),calc((100vw - 2 * var(--pad)) / 9.4))}
 .pin[data-g=pink] .mfoot span{color:#fff}
 .pin[data-g=pink] .dots i{background:rgba(255,255,255,.5)}
 .pin[data-g=pink] .dots i.is-on{background:#fff}
@@ -160,8 +162,62 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--butter);outline-off
 .pin[data-g=wine2] .beat .sup,.pin[data-g=wine] .beat .sup,.pin[data-g=night] .beat .sup{font-size:clamp(16px,1.25vw,20px)}
 
 /* chapter 3 and 4 headings, each divisor measured from the font: DIFFERENT 8.41em, EMPATHY. 7.93, CANDOUR. 7.82, CONFIDENCE. 9.95, "THIS IS SELLING," 13.0 widest line */
-.b-word2{font-size:min(clamp(40px,12vw,230px),calc((100vw - 2 * var(--pad)) / 8.8))}
-.b-reimag{font-size:min(clamp(30px,6.6vw,124px),calc((100vw - 2 * var(--pad)) / 10.2));max-width:12ch}
-.trio.t-ecc{flex-direction:column;gap:clamp(4px,1.6vh,16px);font-size:min(clamp(36px,9vw,170px),calc((100vw - 2 * var(--pad)) / 10.2))}
+.b-word2{font-size:min(clamp(20px,12vw,230px),calc((100vw - 2 * var(--pad)) / 8.8))}
+.b-reimag{font-size:min(clamp(20px,6.6vw,124px),calc((100vw - 2 * var(--pad)) / 10.2));max-width:none}
+.trio.t-ecc{flex-direction:column;gap:clamp(4px,1.6vh,16px);font-size:min(clamp(20px,9vw,170px),calc((100vw - 2 * var(--pad)) / 10.2))}
 .three.six{max-width:46ch}
 .three.six li{font-size:clamp(20px,2.6vw,46px)}
+
+/* =====================================================================
+   STAGE B: Client Experience, Fees, Agent Fees, Team
+   Heading divisors measured from the font (em): EXPERIENCE 9.55, RELATIONSHIP (widest of "THIS IS WHERE REAL ESTATE BECOMES RELATIONSHIP.") see below,
+   FEES 3.9, "AN ACCELERATOR" etc are Ivy. Panchang lines stay inside min(clamp, (100vw - 2 pad) / N).
+   ===================================================================== */
+#experience{height:880vh;background:var(--wine2)}
+#fees{height:1500vh;background:var(--night)}
+#agentfees{height:1300vh;background:var(--wine)}
+.b-exp{font-size:min(clamp(20px,8.4vw,160px),calc((100vw - 2 * var(--pad)) / 9.9))}
+.b-fees{font-size:min(clamp(20px,12vw,230px),calc((100vw - 2 * var(--pad)) / 4.4))}
+.b-afees{font-size:min(clamp(20px,7.4vw,140px),calc((100vw - 2 * var(--pad)) / 9.8))}
+.b-trans{font-size:min(clamp(20px,5.6vw,106px),calc((100vw - 2 * var(--pad)) / 11.6));max-width:none}
+
+/* the six experience moments: a row of cards, one lit at a time by scroll */
+.moments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,22px);width:100%;max-width:min(1100px,100%)}
+.moments li{min-width:0;border:1px solid rgba(255,255,255,.28);border-radius:3px;padding:clamp(14px,1.8vw,26px);font:600 clamp(13px,1.15vw,18px)/1.3 var(--f-b);letter-spacing:.02em;color:#fff;opacity:.28;transition:opacity .7s var(--ease),background .7s var(--ease),transform .7s var(--ease)}
+.moments li b{display:block;font:700 clamp(30px,3.4vw,56px)/1 var(--f-d);letter-spacing:-.05em;color:var(--pink);margin-bottom:.4em}
+.moments li.is-lit{opacity:1;background:rgba(0,0,0,.28);transform:translateY(-4px)}
+@media(max-width:700px){.moments{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* fees: the two printed outcomes side by side, words only from the print */
+.versus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.6vw,26px);width:100%;max-width:min(1100px,100%)}
+.versus>div{min-width:0;border-radius:3px;padding:clamp(18px,2.4vw,40px)}
+.versus .a{background:var(--wine2);border:1px solid rgba(255,255,255,.28)}
+.versus .b{background:var(--rose)}
+.versus small{display:block;font:600 var(--t-label)/1.35 var(--f-b);letter-spacing:.24em;text-transform:uppercase;color:#fff;margin-bottom:.8em}
+.versus b{display:block;font:700 clamp(30px,5.2vw,96px)/1 var(--f-d);letter-spacing:-.05em;color:#fff;overflow-wrap:anywhere}
+.versus .a b{color:var(--bubble)}
+.versus p{font:400 var(--t-body)/1.5 var(--f-b);margin-top:.9em;color:#fff}
+@media(max-width:700px){.versus{grid-template-columns:minmax(0,1fr)}}
+
+/* the team: ten roles as a cast list, tap or scroll to meet each one */
+.cast{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,56px);width:100%;align-items:start}
+.cast ol{display:grid;gap:2px}
+.cast ol li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(255,255,255,.22);color:#fff;font:700 clamp(12px,1vw,15px)/1.2 var(--f-b);letter-spacing:.12em;text-transform:uppercase;padding:.7em .2em;cursor:pointer;display:flex;gap:1em;align-items:baseline;min-width:0;transition:color .3s,padding .4s var(--ease)}
+.cast ol li button i{font:700 11px/1 var(--f-d);font-style:normal;color:var(--bubble);letter-spacing:.08em;flex:0 0 2.2em}
+.cast ol li button span{min-width:0;overflow-wrap:anywhere}
+.cast ol li.is-on button{color:var(--butter);padding-left:.8em}
+.cast .role{min-width:0;min-height:12em}
+.cast .role h3{font:700 clamp(22px,3vw,52px)/1 var(--f-d);letter-spacing:-.04em;text-transform:uppercase;overflow-wrap:anywhere;margin-bottom:.5em;color:var(--pink)}
+.cast .role p{font:400 clamp(15px,1.25vw,20px)/1.6 var(--f-b);max-width:52ch;color:#fff}
+@media(max-width:800px){.cast{grid-template-columns:minmax(0,1fr)}}
+
+/* agent fees: two Panchang statements, widest unbreakable words measured: SMOKE AND 6.9? see below, UNACCEPTABLE. 12.6 */
+.b-smoke{font-size:min(clamp(20px,6.2vw,118px),calc((100vw - 2 * var(--pad)) / 13.2));max-width:none}
+/* team: a normal scrolling section with a sticky-free cast list */
+#team{background:var(--wine2);padding:clamp(80px,14vh,160px) var(--pad) clamp(70px,12vh,140px);overflow:clip}
+.teamwrap{max-width:1280px;margin:0 auto}
+.teamhead{margin-bottom:clamp(28px,6vh,64px)}
+.b-team{font-size:min(clamp(20px,8.4vw,160px),calc((100vw - 2 * var(--pad)) / 5.2));margin:.3em 0 .12em}
+.teamsub{font-size:clamp(24px,3vw,52px);color:#fff}
+#team .eyebrow{color:var(--butter)}
+.cast .role .role-d[hidden]{display:none}

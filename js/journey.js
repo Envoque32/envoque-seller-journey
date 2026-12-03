@@ -39,7 +39,7 @@
       trioBeat: beats.findIndex(b => $(".trio", b)) };
   });
   /* which beats show the photographic backdrop (set per section so copy and look stay in one place) */
-  const BG = { meaning: [1, 3], welcome: [1, 4], different: [1, 4], expect: [3, 5] };
+  const BG = { meaning: [1, 3], welcome: [1, 4], different: [1, 4], expect: [3, 5], experience: [2], fees: [3, 7], agentfees: [2, 6] };
   const bgSet = id => BG[id] || [];
   /* the ground colour per beat travels the print's value ramp, chosen by what the beat says:
      pink = the hero word, night = quiet and serious, wine = reading, rose = energy, wine2 = authority */
@@ -47,8 +47,20 @@
     meaning: ["pink", "wine2", "night", "wine", "rose", "wine2"],
     welcome: ["pink", "wine", "rose", "wine2", "night", "pink"],
     different: ["wine2", "night", "rose", "wine", "pink", "wine2", "night"],
-    expect: ["night", "wine2", "wine", "rose", "night", "wine", "pink"]
+    expect: ["night", "wine2", "wine", "rose", "night", "wine", "pink"],
+    experience: ["pink", "wine2", "rose", "wine", "night", "pink"],
+    fees: ["pink", "wine2", "rose", "wine", "night", "wine2", "rose", "wine", "night"],
+    agentfees: ["pink", "wine2", "rose", "night", "wine2", "pink", "wine", "pink"]
   };
+
+  /* ---------- the team: ten roles, tap to meet each one ---------- */
+  const castBtns = $$(".cast ol button"), castDs = $$(".cast .role-d");
+  function meet(i) {
+    castBtns.forEach((b, k) => b.parentElement.classList.toggle("is-on", k === i));
+    castDs.forEach((d, k) => { d.hidden = k !== i; });
+  }
+  castBtns.forEach((b, k) => b.addEventListener("click", () => meet(k)));
+  if (castBtns.length) meet(0);
 
   /* ---------- scroll loop ---------- */
   let ticking = false;
@@ -73,6 +85,12 @@
         p.dotEls.forEach((d, k) => d.classList.toggle("is-on", k === i));
         p.bg.style.opacity = bgSet(p.sec.id).includes(i) ? 1 : 0;
         const g = (GROUND[p.sec.id] || [])[i]; if (g) $(".pin", p.sec).dataset.g = g;
+      }
+      /* the six experience moments light one by one on their own beat */
+      const mo = $$(".moments li", p.sec);
+      if (mo.length) {
+        const mb = p.beats.findIndex(b => $(".moments", b));
+        if (i === mb) { const lit = Math.min(mo.length, Math.floor(clamp(prog * n - i) * (mo.length + 1.2))); mo.forEach((m, k) => m.classList.toggle("is-lit", k < lit)); }
       }
       if (p.trio.length && i === p.trioBeat) {
         const local = clamp((prog * n - i));
