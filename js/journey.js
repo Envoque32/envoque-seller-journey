@@ -39,7 +39,7 @@
       trioBeat: beats.findIndex(b => $(".trio", b)) };
   });
   /* which beats show the photographic backdrop (set per section so copy and look stay in one place) */
-  const BG = { meaning: [1, 3], welcome: [1, 4], different: [1, 4], expect: [3, 5], experience: [2], fees: [3, 7], agentfees: [2, 6], gameplan: [4, 9], decisions: [2, 5], market: [2, 8], pricing: [2, 5], presentation: [1, 7] };
+  const BG = { meaning: [1, 3], welcome: [1, 4], different: [1, 4], expect: [3, 5], experience: [2], fees: [3, 7], agentfees: [2, 6], gameplan: [4, 9], decisions: [2, 5], market: [2, 8], pricing: [2, 5], presentation: [1, 7], timeline: [2, 8], methods: [1], inspections: [3, 7], buyers: [2, 9] };
   const bgSet = id => BG[id] || [];
   /* the ground colour per beat travels the print's value ramp, chosen by what the beat says:
      pink = the hero word, night = quiet and serious, wine = reading, rose = energy, wine2 = authority */
@@ -55,7 +55,11 @@
     decisions: ["wine2", "night", "rose", "wine", "night", "wine2", "wine", "rose", "wine2", "night", "wine", "pink"],
     market: ["pink", "night", "wine2", "wine", "rose", "pink", "wine2", "night", "wine", "wine2", "rose"],
     pricing: ["pink", "night", "wine", "wine2", "rose", "night", "wine2", "pink"],
-    presentation: ["pink", "wine", "wine2", "night", "rose", "wine", "night", "wine2", "pink", "rose"]
+    presentation: ["pink", "wine", "wine2", "night", "rose", "wine", "night", "wine2", "pink", "rose"],
+    timeline: ["pink", "night", "wine2", "wine", "rose", "wine2", "night", "rose", "wine", "wine2", "night", "pink"],
+    methods: ["pink", "wine2", "night", "wine2"],
+    inspections: ["pink", "wine2", "night", "wine", "rose", "wine2", "night", "wine", "rose", "wine2", "pink"],
+    buyers: ["pink", "night", "wine2", "rose", "wine", "night", "wine2", "wine", "night", "rose", "wine2", "wine", "night", "pink"]
   };
 
   /* ---------- the team: ten roles, tap to meet each one ---------- */
@@ -82,6 +86,21 @@
     const upd = () => { const v = +pr.value; pa.classList.toggle("is-lit", v <= 55); pb.classList.toggle("is-lit", v >= 45); };
     pr.addEventListener("input", upd); upd();
   }
+
+  /* ---------- methods of sale: eight methods, Auction opens five pathways ---------- */
+  const mBtns = $$(".meths ol button"), mDet = $$(".meths .mdet");
+  function method(i) {
+    mBtns.forEach((b, k) => b.parentElement.classList.toggle("is-on", k === i));
+    mDet.forEach((d, k) => { d.hidden = k !== i; });
+  }
+  mBtns.forEach((b, k) => b.addEventListener("click", () => method(k)));
+  if (mBtns.length) method(0);
+  const pBtns = $$(".paths button"), pTxt = $$(".pathtext");
+  pBtns.forEach(b => b.addEventListener("click", () => {
+    const i = +b.dataset.p;
+    pBtns.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    pTxt.forEach(t => { t.hidden = +t.dataset.p !== i; });
+  }));
 
   /* ---------- scroll loop ---------- */
   let ticking = false;
@@ -112,6 +131,12 @@
       if (mo.length) {
         const mb = p.beats.findIndex(b => $(".moments", b));
         if (i === mb) { const lit = Math.min(mo.length, Math.floor(clamp(prog * n - i) * (mo.length + 1.2))); mo.forEach((m, k) => m.classList.toggle("is-lit", k < lit)); }
+      }
+      const clk = $$(".clock li", p.sec);
+      if (clk.length) {
+        const stopOf = b => ({ 5: 1, 6: 2, 7: 3, 9: 4, 10: 5 })[b] || 0;
+        let here = 0; for (let b = 0; b <= i; b++) here = Math.max(here, stopOf(b));
+        clk.forEach((li, k) => { li.classList.toggle("is-here", k + 1 === here); li.classList.toggle("is-done", k + 1 < here); });
       }
       const trk = $$(".track li", p.sec);
       if (trk.length) {

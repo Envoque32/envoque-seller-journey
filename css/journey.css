@@ -273,3 +273,72 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--butter);outline-off
 .bullets li b{font:700 .55em/1 var(--f-b);letter-spacing:.14em;text-transform:uppercase;color:var(--butter);display:block;margin-bottom:.4em}
 .b-gp2{font-size:min(clamp(20px,6vw,114px),calc((100vw - 2 * var(--pad)) / 11.2));max-width:none}
 .b-prc2{font-size:min(clamp(20px,4.6vw,88px),calc((100vw - 2 * var(--pad)) / 11.8));max-width:none}
+
+/* =====================================================================
+   STAGE D: Emotional timeline, Methods of sale, Inspections, Buyers
+   ===================================================================== */
+#timeline{height:1300vh;background:var(--night)}
+#methods{height:1500vh;background:var(--wine2)}
+#inspections{height:1300vh;background:var(--wine)}
+#buyers{height:1700vh;background:var(--night)}
+.b-tl{font-size:min(clamp(20px,8vw,150px),calc((100vw - 2 * var(--pad)) / 9.4))}
+.b-meth{font-size:min(clamp(20px,9vw,170px),calc((100vw - 2 * var(--pad)) / 8.2))}
+.b-insp{font-size:min(clamp(20px,7.4vw,140px),calc((100vw - 2 * var(--pad)) / 11.6))}
+.b-buy{font-size:min(clamp(20px,7.4vw,140px),calc((100vw - 2 * var(--pad)) / 11.6))}
+.b-buy2{font-size:min(clamp(20px,6.6vw,124px),calc((100vw - 2 * var(--pad)) / 10.2));max-width:none}
+
+/* the emotional timeline: a clock wound forward through five stops, An hour to A year */
+.clock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1vw,16px);width:100%;max-width:min(1200px,100%);margin-top:clamp(18px,4vh,40px);position:relative}
+.clock::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:rgba(255,255,255,.28)}
+.clock li{min-width:0;position:relative;padding-top:30px;font:700 clamp(11px,1vw,15px)/1.2 var(--f-b);letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.4;transition:opacity .6s var(--ease)}
+.clock li::before{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--night);border:2px solid #fff;transition:background .5s,border-color .5s}
+.clock li.is-done{opacity:.85}.clock li.is-done::before{background:var(--pink);border-color:var(--pink)}
+.clock li.is-here{opacity:1}.clock li.is-here::before{background:var(--butter);border-color:var(--butter)}
+@media(max-width:760px){.clock{grid-template-columns:minmax(0,1fr);gap:6px}.clock::before{display:none}.clock li{padding:0 0 0 28px}.clock li::before{top:2px}}
+.stopword{font:700 clamp(30px,7vw,128px)/.95 var(--f-d);letter-spacing:-.04em;text-transform:uppercase;color:var(--pink);display:block;margin-bottom:.15em}
+.stopword.sm{font-size:min(clamp(20px,7vw,128px),calc((100vw - 2 * var(--pad)) / 7.6))}
+
+/* methods of sale: eight methods as tabs; Auction opens its five pathways */
+.meths{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,3vw,56px);width:100%;align-items:start}
+.meths ol{display:grid;gap:2px}
+.meths ol button{width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(255,255,255,.22);color:#fff;font:700 clamp(11px,.95vw,14px)/1.2 var(--f-b);letter-spacing:.1em;text-transform:uppercase;padding:.7em .2em;cursor:pointer;display:flex;gap:.9em;align-items:baseline;min-width:0;transition:color .3s,padding .4s var(--ease)}
+.meths ol button i{font:700 11px/1 var(--f-d);font-style:normal;color:var(--bubble);flex:0 0 2em}
+.meths ol button span{min-width:0;overflow-wrap:anywhere}
+.meths ol li.is-on button{color:var(--butter);padding-left:.8em}
+.meths .mbody{min-width:0;min-height:14em}
+.meths .mbody h3{font:700 clamp(18px,2.4vw,42px)/1.02 var(--f-d);letter-spacing:-.04em;text-transform:uppercase;overflow-wrap:anywhere;color:var(--pink);margin-bottom:.35em}
+.meths .mbody h4{font:200 clamp(20px,2vw,34px)/1.1 var(--f-e);font-style:italic;letter-spacing:-.02em;color:var(--bubble);margin-bottom:.7em}
+.meths .mbody p{font:400 clamp(14px,1.15vw,18px)/1.6 var(--f-b);max-width:56ch;color:#fff;margin-bottom:.8em}
+.meths .mbody [hidden]{display:none}
+.paths{display:grid;gap:8px;margin-top:1em}
+.paths button{text-align:left;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;font:700 clamp(11px,.95vw,14px)/1.2 var(--f-b);letter-spacing:.1em;text-transform:uppercase;padding:.8em 1em;border-radius:3px;cursor:pointer;transition:background .3s,color .3s}
+.paths button[aria-pressed=true]{background:var(--butter);color:var(--night);border-color:var(--butter)}
+@media(max-width:800px){.meths{grid-template-columns:minmax(0,1fr)}}
+
+/* buyer empathy cards: tap to flip between "how we lead" and the printed line */
+.fliprow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.6vw,26px);width:100%;max-width:min(1100px,100%)}
+.fliprow>div{min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:3px;padding:clamp(14px,1.8vw,26px);font:400 clamp(14px,1.15vw,18px)/1.55 var(--f-b);color:#fff;background:rgba(0,0,0,.25)}
+.fliprow b{display:block;font:700 clamp(11px,.9vw,13px)/1.3 var(--f-b);letter-spacing:.2em;text-transform:uppercase;color:var(--butter);margin-bottom:.7em}
+@media(max-width:700px){.fliprow{grid-template-columns:minmax(0,1fr)}}
+.b-insp2{font-size:min(clamp(20px,6.4vw,120px),calc((100vw - 2 * var(--pad)) / 11.6));max-width:none}
+
+/* methods explorer on phones: the eight methods become wrapping chips so the detail panel keeps the height */
+@media(max-width:800px){
+  .meths{gap:12px}
+  .meths ol{display:flex;flex-wrap:wrap;gap:6px}
+  .meths ol li{min-width:0}
+  .meths ol button{width:auto;border:1px solid rgba(255,255,255,.4);border-radius:30px;padding:.55em .9em;gap:.5em;font-size:11px;letter-spacing:.06em}
+  .meths ol button i{display:none}
+  .meths ol li.is-on button{padding-left:.9em;background:var(--butter);color:var(--night);border-color:var(--butter)}
+  .meths .mbody{min-height:0}
+  .meths .mbody h3{font-size:clamp(18px,5.6vw,26px)}
+  .meths .mbody h4{font-size:clamp(17px,4.8vw,22px);margin-bottom:.4em}
+  .meths .mbody p{font-size:13.5px;line-height:1.5;margin-bottom:.5em}
+  .paths{gap:5px;margin-top:.6em;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .paths button{padding:.6em .7em;font-size:11px}
+}
+/* the detail panel scrolls inside itself when a phone is too short for the longest method (Boardroom auction) */
+@media(max-width:800px){
+  #methods .stage{padding-top:44px}
+  .meths .mbody{max-height:calc(100vh - 380px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:4px}
+}
