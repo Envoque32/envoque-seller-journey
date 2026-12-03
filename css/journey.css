@@ -345,3 +345,5 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--butter);outline-off
 
 /* very long sentences (over about 190 characters) step down and widen so they stay short enough to clear the header on shorter windows */
 :where(.beat .big.long){font-size:clamp(26px,3.7vw,70px);max-width:30ch}
+/* the big stop words are pink, which only reads on the dark grounds; on rose and pink grounds they go white (pink on rose is 1.86:1) */
+.pin[data-g=rose] .stopword,.pin[data-g=pink] .stopword{color:#fff}
