@@ -102,6 +102,13 @@
     pTxt.forEach(t => { t.hidden = +t.dataset.p !== i; });
   }));
 
+  /* ---------- the playbook: each card opens its secret tip ---------- */
+  $$(".pbcard button.tip").forEach(b => b.addEventListener("click", () => {
+    const open = b.getAttribute("aria-expanded") === "true";
+    b.setAttribute("aria-expanded", String(!open));
+    $("#" + b.getAttribute("aria-controls")).hidden = open;
+  }));
+
   /* ---------- scroll loop ---------- */
   let ticking = false;
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
