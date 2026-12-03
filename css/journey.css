@@ -221,3 +221,55 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--butter);outline-off
 .teamsub{font-size:clamp(24px,3vw,52px);color:#fff}
 #team .eyebrow{color:var(--butter)}
 .cast .role .role-d[hidden]{display:none}
+
+/* =====================================================================
+   STAGE C: Game plan, Decisions, Taking to market, Pricing, Presentation
+   ===================================================================== */
+#gameplan{height:1500vh;background:var(--night)}
+#decisions{height:1100vh;background:var(--wine2)}
+#market{height:1300vh;background:var(--wine)}
+#pricing{height:1200vh;background:var(--night)}
+#presentation{height:1200vh;background:var(--wine2)}
+/* every heading divisor below is the widest unbreakable line measured from the font */
+.b-gp{font-size:min(clamp(20px,8vw,150px),calc((100vw - 2 * var(--pad)) / 9.9))}
+.b-dec{font-size:min(clamp(20px,7.6vw,146px),calc((100vw - 2 * var(--pad)) / 9.8))}
+.b-mkt{font-size:min(clamp(20px,9vw,170px),calc((100vw - 2 * var(--pad)) / 8.4))}
+.b-four{font-size:min(clamp(20px,8vw,150px),calc((100vw - 2 * var(--pad)) / 10.4))}
+.b-prc{font-size:min(clamp(20px,7vw,134px),calc((100vw - 2 * var(--pad)) / 9.9))}
+.b-pres{font-size:min(clamp(20px,7vw,134px),calc((100vw - 2 * var(--pad)) / 12.2))}
+
+/* the six stops of the game plan: one list, the active stop lit, earlier stops stay marked */
+.track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,1vw,16px);width:100%;max-width:min(1200px,100%);margin-top:clamp(18px,4vh,40px);position:relative}
+.track::before{content:"";position:absolute;left:0;right:0;top:calc(clamp(30px,3.2vw,52px) / 2);height:2px;background:rgba(255,255,255,.28)}
+.track li{min-width:0;position:relative;padding-top:calc(clamp(30px,3.2vw,52px) + 12px);font:600 clamp(11px,.95vw,15px)/1.25 var(--f-b);letter-spacing:.06em;text-transform:uppercase;color:#fff;opacity:.4;transition:opacity .6s var(--ease)}
+.track li i{position:absolute;left:0;top:0;width:clamp(30px,3.2vw,52px);height:clamp(30px,3.2vw,52px);border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font:700 clamp(11px,1.1vw,16px)/1 var(--f-d);font-style:normal;background:var(--night);transition:background .5s,color .5s,border-color .5s}
+.track li.is-done{opacity:.85}
+.track li.is-here{opacity:1}
+.track li.is-here i{background:var(--butter);color:var(--night);border-color:var(--butter)}
+.track li.is-done i{background:var(--pink);border-color:var(--pink);color:#fff}
+.track li span{display:block;overflow-wrap:anywhere}
+@media(max-width:760px){.track{grid-template-columns:minmax(0,1fr);gap:8px}.track::before{display:none}.track li{padding:0 0 0 calc(clamp(30px,3.2vw,52px) + 14px);min-height:clamp(30px,3.2vw,52px);display:flex;align-items:center}}
+
+/* five senses: five buttons, one line shown */
+.senses{display:grid;gap:clamp(14px,2.4vh,26px);width:100%;max-width:min(900px,100%)}
+.senses .tabs{display:flex;flex-wrap:wrap;gap:8px}
+.senses .tabs button{min-width:0;background:none;border:1px solid rgba(255,255,255,.45);color:#fff;font:700 clamp(12px,1vw,15px)/1 var(--f-b);letter-spacing:.14em;text-transform:uppercase;padding:.9em 1.3em;border-radius:40px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.senses .tabs button[aria-pressed=true]{background:var(--butter);color:var(--night);border-color:var(--butter)}
+.senses .line{font:200 clamp(26px,3.6vw,64px)/1.08 var(--f-e);letter-spacing:-.02em;min-height:2.3em}
+.senses .line em{font-style:italic;color:var(--bubble)}
+.senses .line[hidden]{display:none}
+
+/* mathematical vs emotional price: drag the handle, the printed sentence for each side appears. No numbers are invented. */
+.pricer{width:100%;max-width:min(1000px,100%);display:grid;gap:clamp(14px,2.4vh,26px)}
+.pricer .ends{display:flex;justify-content:space-between;gap:12px;font:700 clamp(11px,.95vw,14px)/1.2 var(--f-b);letter-spacing:.18em;text-transform:uppercase}
+.pricer input[type=range]{width:100%;accent-color:var(--butter);height:36px;cursor:pointer}
+.pricer .say{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.6vw,26px)}
+.pricer .say p{min-width:0;font:400 clamp(15px,1.2vw,19px)/1.55 var(--f-b);padding:clamp(14px,1.6vw,24px);border:1px solid rgba(255,255,255,.28);border-radius:3px;opacity:.28;transition:opacity .5s var(--ease),background .5s}
+.pricer .say p.is-lit{opacity:1;background:rgba(0,0,0,.3)}
+@media(max-width:700px){.pricer .say{grid-template-columns:minmax(0,1fr)}}
+.bullets{display:grid;gap:clamp(8px,1.6vh,16px);max-width:46ch}
+.bullets li{font:200 clamp(20px,2.4vw,42px)/1.12 var(--f-e);letter-spacing:-.02em;border-top:1px solid rgba(255,255,255,.28);padding-top:.45em}
+.bullets li:first-child{border-top:0;padding-top:0}
+.bullets li b{font:700 .55em/1 var(--f-b);letter-spacing:.14em;text-transform:uppercase;color:var(--butter);display:block;margin-bottom:.4em}
+.b-gp2{font-size:min(clamp(20px,6vw,114px),calc((100vw - 2 * var(--pad)) / 11.2));max-width:none}
+.b-prc2{font-size:min(clamp(20px,4.6vw,88px),calc((100vw - 2 * var(--pad)) / 11.8));max-width:none}

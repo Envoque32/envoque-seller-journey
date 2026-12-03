@@ -4,4 +4,4 @@ The Ènvoque Seller Handbook as a full-width scrolling journey. Stage 2 of 2 (th
 
 Concept: you are the one who launches, and the scroll is the countdown.
 
-Built in stages. Stage A: intro, The meaning, Welcome, Why we are different, What you can expect. Stage B: Client experience, Fees, Agent fees, Your team.
+Built in stages. Stage A: intro, The meaning, Welcome, Why we are different, What you can expect. Stage B: Client experience, Fees, Agent fees, Your team. Stage C: The selling game plan, Decisions and strategy, Taking your property to market, Pricing and positioning, Presentation and styling.
